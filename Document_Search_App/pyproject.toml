@@ -1,0 +1,34 @@
+[project]
+name = "document-search-app"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Shrikant Bawkar", email = "shrikantbawkar@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "faiss-cpu>=1.16.1",
+    "langchain>=1.7.1",
+    "langchain-community>=0.4.2",
+    "langchain-groq>=1.2.1",
+    "langchain-huggingface>=1.3.0",
+    "langchain-openai>=1.8.11",
+    "langgraph>=1.3.6",
+    "openai>=3.77.0",
+    "pydantic>=2.14.4",
+    "pypdf>=7.4.2",
+    "python-dotenv>=1.2.5",
+    "requests>=2.34.2",
+    "sentence-transformers>=6.3.0",
+    "streamlit>=1.69.0",
+    "wikipedia>=1.4.0",
+]
+
+[project.scripts]
+document-search-app = "document_search_app:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
