@@ -37,8 +37,7 @@ class DocumentProcessor:
 
     def load_from_url(self, url: str) -> List[Document]:
         """Load document from URLs"""
-        
-        print("@@@@@@@@@@@@@@@@@")
+        print("@@@@@@@ WebBaseLoader @@@@@@@@@@")
         print(url)
         loader=WebBaseLoader(url)
         print(loader)
@@ -46,17 +45,28 @@ class DocumentProcessor:
 
     def load_from_pdf_directory(self, directory: Union[str, Path]) -> List[Document]:
         """Load document from all PDFs inside the directory"""
+        
+        print("@@@@@@@ PyPDFDirectoryLoader @@@@@@@@@@")
+        print(directory)
         loader=PyPDFDirectoryLoader(str(directory))
+        print(loader)
+
         return loader.load()
 
     def load_from_txt(self, file_path: Union[str, Path]) -> List[Document]:
         """Load document from TXT file"""
+        print("@@@@@@@ TextLoader @@@@@@@@@@")
+        print(file_path)
         loader=TextLoader(str(file_path), encoding="utf-8")
+        print(loader)
         return loader.load()
 
     def load_from_pdf(self, file_path: Union[str, Path]) -> List[Document]:
         """Load document from PDF file"""
+        print("@@@@@@@ PyPDFLoader @@@@@@@@@@")
+        print(file_path)
         loader=PyPDFLoader(str(file_path))
+        print(loader)
         return loader.load()
 
     def load_documents(self, sources: List[str]) -> List[Document]:
@@ -76,10 +86,13 @@ class DocumentProcessor:
                 docs.extend(self.load_from_url(src))
 
             path = Path("data")
+            # if path.is_dir():
+                # docs.extend(self.load_from_pdf_directory(path))
             if path.is_dir():
-                docs.extend(self.load_from_pdf_directory(path))
-            elif path.suffix.lower() == ".txt":
-                docs.extend(self.load_from_txt(path))
+                for pdf_file in Path("data").glob("*.pdf"):
+                    docs.extend(self.load_from_pdf(pdf_file))
+                for txt_file in Path("data").glob("*.txt"):
+                    docs.extend(self.load_from_txt(txt_file))
             else:
                 raise ValueError(
                     f"Unsupported source type: {src}"
